@@ -1,418 +1,340 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-    <title>Fisayo Ademuwagun | Web Developer & Economics Analyst</title>
-    <meta name="description" content="Fisayo Ademuwagun | Crafting modern websites and economic solutions for businesses and individuals.">
-    <meta name="keywords" content="web developer, economics analyst, portfolio, Nigeria, responsive design">
-    <meta name="author" content="Fisayo Ademuwagun">
-    <meta property="og:title" content="Fisayo Ademuwagun | Web Developer & Economics Analyst">
-    <meta property="og:description" content="Explore Fisayo Ademuwagun's portfolio of modern web solutions and economic insights.">
-    <meta property="og:image" content="https://fisayo-a.vercel.app/tolu.jpg">
-    <meta property="og:url" content="https://fisayo-a.vercel.app/">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:creator" content="@tolu_7086">
-    <meta name="twitter:title" content="Fisayo Ademuwagun | Web Developer & Economics Analyst">
-    <meta name="twitter:description" content="Explore Fisayo Ademuwagun's portfolio of modern web solutions and economic insights.">
-    <meta property="og:image" content="https://fisayo-a.vercel.app/tolu.jpg">
-    <link rel="preload" href="style.css" as="style">
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" as="style">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fisayo Ademuwagun | Web Developer &amp; Economics Analyst</title>
+  <meta name="description" content="Fisayo Ademuwagun | Crafting modern websites and economic solutions for businesses and individuals.">
+  <meta property="og:title" content="Fisayo Ademuwagun | Web Developer &amp; Economics Analyst">
+  <meta property="og:description" content="Explore Fisayo Ademuwagun's portfolio of modern web solutions and economic insights.">
+  <meta property="og:image" content="https://fisayo-a.vercel.app/tolu.jpg">
+  <meta property="og:url" content="https://fisayo-a.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@tolu_7086">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
 </head>
-<body data-theme="light">
-    <div id="preloader" class="preloader">
-        <div class="preloader-icon"></div>
-        <p class="preloader-tagline">Initializing greatness</p>
+<body>
+  <div class="scroll-meter" id="scroll-meter" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">Fisayo Ademuwagun</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#tools" data-nav="tools">Tools</a>
+        <a href="#connect" class="nav-cta" data-nav="connect">WhatsApp</a>
+      </nav>
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
     </div>
-    <nav class="navbar glass-nav">
-        <div class="logo">
-            <a href="#hero" aria-label="Home">Fisayo Ademuwagun</a>
-        </div>
-        <ul class="nav-links">
-            <li><a href="#about" class="nav-link" aria-label="About section">About</a></li>
-            <li><a href="#projects" class="nav-link" aria-label="Projects section">Projects</a></li>
-            <li><a href="#connect" class="nav-link" aria-label="Connect section">Connect</a></li>
-            <li>
-                <button class="theme-toggle" aria-label="Toggle theme options" aria-expanded="false">
-                    <i class="fas fa-adjust theme-icon"></i>
-                </button>
-                <ul class="theme-dropdown glass-card" role="menu" aria-label="Theme selection options">
-                    <li role="menuitem">
-                        <button class="theme-option" data-theme="light" aria-label="Switch to light mode">Light</button>
-                    </li>
-                    <li role="menuitem">
-                        <button class="theme-option" data-theme="dark" aria-label="Switch to dark mode">Dark</button>
-                    </li>
-                    <li role="menuitem">
-                        <button class="theme-option" data-theme="system" aria-label="Follow system preference">System</button>
-                    </li>
-                </ul>
-            </li>
-        </ul>
-        <button class="menu-toggle" aria-label="Toggle mobile navigation menu">
-            <i class="fas fa-bars"></i>
-        </button>
-    </nav>
-    <section id="hero" class="hero parallax-section" role="region" aria-labelledby="hero-title">
-        <div class="hero-background"></div>
-        <div class="terminal-window">
-            <div class="terminal-titlebar">
-                <span class="term-dot term-dot-red" aria-hidden="true"></span>
-                <span class="term-dot term-dot-yellow" aria-hidden="true"></span>
-                <span class="term-dot term-dot-green" aria-hidden="true"></span>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><i class="fas fa-circle"></i> Web Developer &amp; Economics Analyst</span>
+          <h1 id="hero-title"><span id="typed-text" data-text="I build websites that turn visitors into customers"></span></h1>
+          <p class="hero-sub">High-performance web systems and practical economic analysis built for commercial clarity.</p>
+          <div class="hero-actions">
+            <a href="#connect" class="btn btn-primary"><i class="fab fa-whatsapp"></i> Message on WhatsApp</a>
+            <a href="#projects" class="btn btn-outline">View Work</a>
+          </div>
+          <div class="hero-ledger">
+            <div>
+              <strong>06</strong>
+              <span>Live Deployments</span>
             </div>
-            <div class="hero-content glass-card">
-                <img src="tolu.jpg" alt="Fisayo Ademuwagun, Web Developer and Economics Analyst" class="profile-pic" loading="lazy">
-                <p class="hero-name">Fisayo Ademuwagun</p>
-                <h1 id="hero-title">
-                    <span id="typed-text-output" class="typewriter-text" data-text="I build websites that turn visitors into customers"></span>
-                </h1>
-                <p class="hero-subtitle">Web Developer & Economics Analyst creating impactful, modern solutions for businesses and individuals.</p>
-                <div class="button-container">
-                    <a href="#connect" class="btn primary-btn micro-interaction" aria-label="Get in touch">Get in Touch</a>
-                </div>
+            <div>
+              <strong>Astro · JS</strong>
+              <span>Core Stack</span>
             </div>
+            <div>
+              <strong>Lagos</strong>
+              <span>Direct Execution</span>
+            </div>
+          </div>
         </div>
+
+        <div class="hero-stage" id="hero-stage">
+          <div class="portrait-plate" id="portrait-plate" aria-hidden="true"></div>
+          <div class="portrait-frame">
+            <img src="tolu.jpg" alt="Fisayo Ademuwagun" class="portrait-img">
+            <div class="portrait-caption">
+              <div>
+                <strong>Fisayo Ademuwagun</strong>
+                <span>Lagos · Available for Q1/Q2</span>
+              </div>
+              <span class="portrait-badge">Firebase · APIs</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-    <div class="content-wrapper">
-        <section id="about" class="section" role="region" aria-labelledby="about-title">
-            <div class="section-content glass-card">
-                <h2 id="about-title">About Me</h2>
-                <div class="about-text">
-                    <p>I’m Fisayo Ademuwagun, a self-taught web developer and economics analyst obsessed with transforming ideas into tangible results.</p>
-                    <p>While mastering modern web technologies on my own, I also honed a deep understanding of economics and data. Today I use that rare combination to craft beautiful, high-performance websites and provide economic insights that actually move the needle for businesses and individuals.</p>
-                    <p>Functional, forward-thinking, and built to last — that’s what I deliver. Ready to turn your vision into reality?</p>
-                </div>
+
+    <section id="about" class="section reveal">
+      <div class="container about-grid">
+        <div>
+          <div class="section-head">
+            <span class="kicker">Profile</span>
+            <h2>About Me</h2>
+          </div>
+          <div class="about-panel">
+            <p>I am Fisayo Ademuwagun, a self-taught web developer and economics analyst focused on turning ideas into measurable commercial output.</p>
+            <p>Combining data-backed economic reasoning with modern front-end and Firebase architecture, I build fast interfaces that hold up under real traffic.</p>
+          </div>
+        </div>
+
+        <aside class="thesis-card">
+          <span class="thesis-label">Operating Thesis</span>
+          <blockquote>“A fast interface without unit-economic discipline only scales friction. Every build should earn attention and convert cleanly.”</blockquote>
+          <div class="thesis-meta">
+            <span>Commercial UX</span>
+            <span>Low-Bandwidth Delivery</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="stack" class="section section-alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Capabilities</span>
+          <h2>Tools I Work With</h2>
+        </div>
+        <div class="marquee">
+          <div class="marquee-track">
+            <div class="tool-pill"><img src="Astro.jpg" alt="Astro"><span>Astro</span></div>
+            <div class="tool-pill"><img src="JavaScript.jpg" alt="JavaScript"><span>JavaScript</span></div>
+            <div class="tool-pill"><img src="HTML.jpg" alt="HTML"><span>HTML</span></div>
+            <div class="tool-pill"><img src="CSS.jpg" alt="CSS"><span>CSS</span></div>
+            <div class="tool-pill"><img src="Firebase.jpg" alt="Firebase"><span>Firebase</span></div>
+            <div class="tool-pill"><img src="APIs.jpg" alt="APIs"><span>APIs</span></div>
+            <div class="tool-pill"><img src="Tailwind.jpg" alt="Tailwind"><span>Tailwind</span></div>
+            <div class="tool-pill"><img src="Astro.jpg" alt="Astro"><span>Astro</span></div>
+            <div class="tool-pill"><img src="JavaScript.jpg" alt="JavaScript"><span>JavaScript</span></div>
+            <div class="tool-pill"><img src="HTML.jpg" alt="HTML"><span>HTML</span></div>
+            <div class="tool-pill"><img src="CSS.jpg" alt="CSS"><span>CSS</span></div>
+            <div class="tool-pill"><img src="Firebase.jpg" alt="Firebase"><span>Firebase</span></div>
+            <div class="tool-pill"><img src="APIs.jpg" alt="APIs"><span>APIs</span></div>
+            <div class="tool-pill"><img src="Tailwind.jpg" alt="Tailwind"><span>Tailwind</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section reveal">
+      <div class="container">
+        <div class="projects-top">
+          <div class="section-head">
+            <span class="kicker">Selected Builds</span>
+            <h2>What I’ve Been Building</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
+            <button type="button" class="filter-btn" data-filter="web">Web &amp; Commerce</button>
+            <button type="button" class="filter-btn" data-filter="data">Data &amp; UI Systems</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="card" data-category="web" data-title="Naija Truths" data-stack="PWA · Firebase" data-summary="Mobile-first news platform with real-time comments and low-bandwidth delivery." data-url="https://naijatruths.com">
+            <div class="card-media"><img src="naija.jpg" alt="Naija Truths" loading="lazy"></div>
+            <div class="card-body">
+              <div class="tags"><span>PWA</span><span>Firebase</span></div>
+              <h3>Naija Truths</h3>
+              <p>Mobile-first news platform with real-time comments and low-bandwidth delivery.</p>
+              <div class="card-foot">
+                <button type="button" class="card-inspect">Inspect Brief</button>
+                <a href="https://naijatruths.com" target="_blank" rel="noopener noreferrer" class="card-link">Live Site <i class="fas fa-arrow-up-right-from-square"></i></a>
+              </div>
             </div>
-        </section>
-        <section id="tools-used" class="section marquee-section" role="region" aria-labelledby="marquee-title">
-            <h2 id="marquee-title">Tools I Work With</h2>
-            <p class="section-subtitle marquee-subtitle">These are the tools I use to build clean, fast, and modern websites for my clients.</p>
-            <div class="marquee-wrapper">
-                <div class="marquee">
-                    <div class="track">
-                        <div class="logo-item">
-                            <img src="Astro.jpg" alt="Astro">
-                            <span>Astro</span>
-                        </div>
-                        <div class="logo-item">
-                            <img src="JavaScript.jpg" alt="JavaScript">
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="logo-item">
-                            <img src="HTML.jpg" alt="HTML">
-                            <span>HTML</span>
-                        </div>
-                        <div class="logo-item">
-                            <img src="CSS.jpg" alt="CSS">
-                            <span>CSS</span>
-                        </div>
-                        <div class="logo-item">
-                            <img src="Firebase.jpg" alt="Firebase">
-                            <span>Firebase</span>
-                        </div>
-                        <div class="logo-item">
-                            <img src="APIs.jpg" alt="APIs">
-                            <span>APIs</span>
-                        </div>
-                        <div class="logo-item">
-                            <img src="Tailwind.jpg" alt="Tailwind">
-                            <span>Tailwind</span>
-                        </div>
-                        <div class="logo-item">
-                            <img src="Astro.jpg" alt="Astro">
-                            <span>Astro</span>
-                        </div>
-                        <div class="logo-item">
-                            <img src="JavaScript.jpg" alt="JavaScript">
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="logo-item">
-                            <img src="HTML.jpg" alt="HTML">
-                            <span>HTML</span>
-                        </div>
-                        <div class="logo-item">
-                            <img src="CSS.jpg" alt="CSS">
-                            <span>CSS</span>
-                        </div>
-                        <div class="logo-item">
-                            <img src="Firebase.jpg" alt="Firebase">
-                            <span>Firebase</span>
-                        </div>
-                        <div class="logo-item">
-                            <img src="APIs.jpg" alt="APIs">
-                            <span>APIs</span>
-                        </div>
-                        <div class="logo-item">
-                            <img src="Tailwind.jpg" alt="Tailwind">
-                            <span>Tailwind</span>
-                        </div>
-                    </div>
-                </div>
+          </article>
+
+          <article class="card" data-category="data" data-title="InsightIQ Analytics" data-stack="Astro · Performance" data-summary="Conversion-focused landing page engineered with Intersection Observer and lazy assets." data-url="https://insight-iq-analytics-yvnm.vercel.app/">
+            <div class="card-media"><img src="insightiq-screenshot.jpg" alt="InsightIQ Analytics" loading="lazy"></div>
+            <div class="card-body">
+              <div class="tags"><span>Astro</span><span>Performance</span></div>
+              <h3>InsightIQ Analytics</h3>
+              <p>Conversion-focused landing page engineered with Intersection Observer and lazy assets.</p>
+              <div class="card-foot">
+                <button type="button" class="card-inspect">Inspect Brief</button>
+                <a href="https://insight-iq-analytics-yvnm.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">View Project <i class="fas fa-arrow-up-right-from-square"></i></a>
+              </div>
             </div>
-        </section>
-        <section id="projects" class="section" role="region" aria-labelledby="projects-title">
-            <div class="section-content glass-card">
-                <h2 id="projects-title">What I’ve Been Building</h2>
-                <div class="grid-wrapper">
-                    <div class="projects-grid">
+          </article>
 
-                        <article class="project-card glass-card micro-interaction reveal" aria-labelledby="project1-title">
-                            <div class="project-image-wrapper">
-                                <img src="naija.jpg" alt="Naija Truths hero image: Vibrant Nigerian cultural scene with green and white accents" class="project-img" loading="lazy">
-                                <div class="project-overlay" aria-hidden="true"></div>
-                            </div>
-                            <div class="project-content">
-                                <h3 id="project1-title">Naija Truths</h3>
-                                <p class="project-subtitle">News Platform | Firebase Integration</p>
-                                <p class="project-desc">Developed and deployed a client's mobile-first PWA for high-volume news delivery. Integrated Firebase to manage real-time news data and user comments, optimizing TTI in low-bandwidth areas.</p>
-                                <div class="project-badges">
-                                    <span class="badge">Client Project</span>
-                                    <span class="badge">Firebase Data</span>
-                                    <span class="badge">PWA</span>
-                                </div>
-                                <div class="project-links">
-                                    <a href="https://naijatruths.com" target="_blank" rel="noopener noreferrer" class="btn micro-interaction" aria-label="View NaijaTruth.com live site">View Live Site</a>
-                                </div>
-                                <div class="project-details" aria-hidden="true">
-                                    <p>Implemented: Responsive layout, client-side rendering for speed, WCAG 2.1 A11y compliance.</p>
-                                    <p>Outcome: Optimized for 3G networks to ensure reliable content access for the target audience.</p>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="project-card glass-card micro-interaction reveal" aria-labelledby="project2-title">
-                            <div class="project-image-wrapper">
-                                <img src="fordbank.jpg" alt="FordBank – Modern Banking Interface" class="project-img" loading="lazy">
-                                <div class="project-overlay" aria-hidden="true"></div>
-                            </div>
-                            <div class="project-content">
-                                <h3 id="project2-title">FordBank</h3>
-                                <p class="project-subtitle">FinTech Dashboard Prototype | Full-Stack with Firebase</p>
-                                <p class="project-desc">Built a responsive banking interface prototype. Implemented backend logic using Firebase for user authentication and state management to simulate low-latency transaction tracking and secure access.</p>
-                                <div class="project-badges">
-                                    <span class="badge">Firebase Backend</span>
-                                    <span class="badge">State Management</span>
-                                    <span class="badge">Modular JS</span>
-                                </div>
-                                <div class="project-links">
-                                    <a href="https://ford-b.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn micro-interaction" aria-label="View FordBank live demo">View Demo</a>
-                                </div>
-                                <div class="project-details" aria-hidden="true">
-                                    <p>Focus: Security pattern implementation, component state management, and data synchronization.</p>
-                                    <p>Note: This is a prototype demonstrating both front-end and Firebase backend functionality.</p>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="project-card glass-card micro-interaction reveal" aria-labelledby="project3-title">
-                            <div class="project-image-wrapper">
-                                <img src="insightiq-screenshot.jpg" alt="InsightIQ Analytics Landing Page" class="project-img" loading="lazy">
-                                <div class="project-overlay" aria-hidden="true"></div>
-                            </div>
-                            <div class="project-content">
-                                <h3 id="project3-title">InsightIQ Analytics</h3>
-                                <p class="project-subtitle">High-Performance Landing Page Prototype</p>
-                                <p class="project-desc">A marketing landing page optimized for conversion and speed. Implemented the Intersection Observer API for performant scroll effects and efficient lazy-loading of assets.</p>
-                                <div class="project-badges">
-                                    <span class="badge">Astro</span>
-                                    <span class="badge">Intersection Observer</span>
-                                    <span class="badge">Performance</span>
-                                </div>
-                                <div class="project-links">
-                                    <a href="https://insight-iq-analytics-yvnm.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn micro-interaction" aria-label="View InsightIQ Analytics live site">View Project</a>
-                                </div>
-                                <div class="project-details" aria-hidden="true">
-                                    <p>Features: Optimized asset loading, clear CTA hierarchy, responsive design.</p>
-                                    <p>Focus: Utilizing modern browser APIs and architecture for seamless user engagement.</p>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="project-card glass-card micro-interaction reveal" aria-labelledby="project4-title">
-                            <div class="project-image-wrapper">
-                                <img src="store-screenshot.jpg" alt="Fisayo Solution Store" class="project-img" loading="lazy">
-                                <div class="project-overlay" aria-hidden="true"></div>
-                            </div>
-                            <div class="project-content">
-                                <h3 id="project4-title">Fisayo Solution Store</h3>
-                                <p class="project-subtitle">E-commerce Prototype | State Management</p>
-                                <p class="project-desc">A responsive e-commerce platform simulating product state management and checkout flows. Built using a vanilla JavaScript component structure to manage complex front-end interactions effectively.</p>
-                                <div class="project-badges">
-                                    <span class="badge">Component Structure</span>
-                                    <span class="badge">State Management</span>
-                                    <span class="badge">Vanilla JS</span>
-                                </div>
-                                <div class="project-links">
-                                    <a href="https://tolu-solution-store.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn micro-interaction" aria-label="Visit Fisayo Solution Store">View Store</a>
-                                </div>
-                                <div class="project-details" aria-hidden="true">
-                                    <p>Features: Dynamic cart simulation, product filtering, MVC pattern implementation.</p>
-                                    <p>Focus: Maintainable code organization and implementing complex user flows.</p>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="project-card glass-card micro-interaction reveal" aria-labelledby="project5-title">
-                            <div class="project-image-wrapper">
-                                <img src="dashnext-screenshot.jpg" alt="NexaDash Analytics Dashboard" class="project-img" loading="lazy">
-                                <div class="project-overlay" aria-hidden="true"></div>
-                            </div>
-                            <div class="project-content">
-                                <h3 id="project5-title">NexaDash Analytics</h3>
-                                <p class="project-subtitle">Data Visualization Dashboard Prototype</p>
-                                <p class="project-desc">Engineered a dashboard optimized for data visualization and reporting. Features integration of a charting library and a state-managed dark mode using CSS variables for high usability and theming flexibility.</p>
-                                <div class="project-badges">
-                                    <span class="badge">Data Viz</span>
-                                    <span class="badge">State Management</span>
-                                    <span class="badge">CSS Variables</span>
-                                </div>
-                                <div class="project-links">
-                                    <a href="https://dash-next-kvem.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn micro-interaction" aria-label="View NexaDash Analytics">View Dashboard</a>
-                                </div>
-                                <div class="project-details" aria-hidden="true">
-                                    <p>Features: Interactive chart elements, modular theming, responsive data tables.</p>
-                                    <p>Focus: Clean information architecture and high refresh rate design.</p>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="project-card glass-card micro-interaction reveal" aria-labelledby="project6-title">
-                            <div class="project-image-wrapper">
-                                <img src="aerovue-alpha-screenshot.jpg" alt="Aerovue Alpha Streaming Platform" class="project-img" loading="lazy">
-                                <div class="project-overlay" aria-hidden="true"></div>
-                            </div>
-                            <div class="project-content">
-                                <h3 id="project6-title">Aerovue Alpha</h3>
-                                <p class="project-subtitle">Adaptive Video Streaming UI Prototype</p>
-                                <p class="project-desc">A high-fidelity prototype of a media streaming service interface. Utilizes modern CSS Grid and Flexbox for complex, adaptive layouts to simulate optimal viewing across diverse devices.</p>
-                                <div class="project-badges">
-                                    <span class="badge">CSS Grid/Flexbox</span>
-                                    <span class="badge">Adaptive Layouts</span>
-                                    <span class="badge">UI/UX Prototype</span>
-                                </div>
-                                <div class="project-links">
-                                    <a href="https://aerovue-alpha.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn micro-interaction" aria-label="View Aerovue Alpha">View Project</a>
-                                </div>
-                                <div class="project-details" aria-hidden="true">
-                                    <p>Features: Responsive navigation, complex card structures, smooth media handling.</p>
-                                    <p>Focus: Demonstrating expertise in creating robust, scalable interfaces.</p>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="project-card glass-card micro-interaction reveal" aria-labelledby="project7-title">
-                            <div class="project-image-wrapper">
-                                <img src="palettecraft-screenshot.jpg" alt="PaletteCraft Color Tool" class="project-img" loading="lazy">
-                                <div class="project-overlay" aria-hidden="true"></div>
-                            </div>
-                            <div class="project-content">
-                                <h3 id="project7-title">PaletteCraft</h3>
-                                <p class="project-subtitle">Accessibility Utility Tool Prototype</p>
-                                <p class="project-desc">A developer tool to generate and validate color palettes. Core functionality includes dynamic WCAG contrast checking and programmatic color manipulation using the DOM and Math APIs.</p>
-                                <div class="project-badges">
-                                    <span class="badge">WCAG Validation</span>
-                                    <span class="badge">DOM Manipulation</span>
-                                    <span class="badge">Utility Tooling</span>
-                                </div>
-                                <div class="project-links">
-                                    <a href="https://design-mixology.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn micro-interaction" aria-label="Try PaletteCraft">Try Tool</a>
-                                </div>
-                                <div class="project-details" aria-hidden="true">
-                                    <p>Features: Instant color previews, reliable contrast checker, HSL/RGB conversion.</p>
-                                    <p>Focus: Practical application of accessibility standards and mathematical precision.</p>
-                                </div>
-                            </div>
-                        </article>
-
-                    </div>
-                </div>
+          <article class="card" data-category="web" data-title="Fisayo Solution Store" data-stack="E-Commerce · Vanilla JS" data-summary="Storefront prototype with cart state, filtering, and structured checkout flow." data-url="https://tolu-solution-store.vercel.app/">
+            <div class="card-media"><img src="store-screenshot.jpg" alt="Fisayo Solution Store" loading="lazy"></div>
+            <div class="card-body">
+              <div class="tags"><span>E-Commerce</span><span>Vanilla JS</span></div>
+              <h3>Fisayo Solution Store</h3>
+              <p>Storefront prototype with cart state, filtering, and structured checkout flow.</p>
+              <div class="card-foot">
+                <button type="button" class="card-inspect">Inspect Brief</button>
+                <a href="https://tolu-solution-store.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">View Store <i class="fas fa-arrow-up-right-from-square"></i></a>
+              </div>
             </div>
-        </section>
+          </article>
+
+          <article class="card" data-category="data" data-title="NexaDash Analytics" data-stack="Data Viz · CSS Vars" data-summary="Reporting interface with interactive charts, tables, and modular theming." data-url="https://dash-next-kvem.vercel.app/">
+            <div class="card-media"><img src="dashnext-screenshot.jpg" alt="NexaDash Analytics" loading="lazy"></div>
+            <div class="card-body">
+              <div class="tags"><span>Data Viz</span><span>CSS Vars</span></div>
+              <h3>NexaDash Analytics</h3>
+              <p>Reporting interface with interactive charts, tables, and modular theming.</p>
+              <div class="card-foot">
+                <button type="button" class="card-inspect">Inspect Brief</button>
+                <a href="https://dash-next-kvem.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">View Dashboard <i class="fas fa-arrow-up-right-from-square"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="web" data-title="Aerovue Alpha" data-stack="Grid · UI/UX" data-summary="Adaptive streaming layout built for consistent viewing across screen sizes." data-url="https://aerovue-alpha.vercel.app/">
+            <div class="card-media"><img src="aerovue-alpha-screenshot.jpg" alt="Aerovue Alpha" loading="lazy"></div>
+            <div class="card-body">
+              <div class="tags"><span>Grid</span><span>UI/UX</span></div>
+              <h3>Aerovue Alpha</h3>
+              <p>Adaptive streaming layout built for consistent viewing across screen sizes.</p>
+              <div class="card-foot">
+                <button type="button" class="card-inspect">Inspect Brief</button>
+                <a href="https://aerovue-alpha.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">View Project <i class="fas fa-arrow-up-right-from-square"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="data" data-title="PaletteCraft" data-stack="WCAG · DOM API" data-summary="Contrast validation utility with live color conversion and accessible pairings." data-url="https://design-mixology.vercel.app/">
+            <div class="card-media"><img src="palettecraft-screenshot.jpg" alt="PaletteCraft" loading="lazy"></div>
+            <div class="card-body">
+              <div class="tags"><span>WCAG</span><span>DOM API</span></div>
+              <h3>PaletteCraft</h3>
+              <p>Contrast validation utility with live color conversion and accessible pairings.</p>
+              <div class="card-foot">
+                <button type="button" class="card-inspect">Inspect Brief</button>
+                <a href="https://design-mixology.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">Try Tool <i class="fas fa-arrow-up-right-from-square"></i></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="section section-alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Utilities</span>
+          <h2>Interactive Tools</h2>
+        </div>
+        <div class="tools-grid">
+          <div class="tool-box">
+            <h3>Business Profit Calculator</h3>
+            <p>Estimate monthly profit, margin, or loss in Naira.</p>
+            <div class="tool-inputs">
+              <input type="number" id="revenue" placeholder="Monthly Revenue (₦)" aria-label="Monthly Revenue">
+              <input type="number" id="expenses" placeholder="Monthly Expenses (₦)" aria-label="Monthly Expenses">
+              <button type="button" class="btn btn-primary" id="calculate-btn">Calculate</button>
+            </div>
+            <p id="result" class="tool-result" aria-live="polite"></p>
+          </div>
+
+          <div class="tool-box tool-box-teal">
+            <h3>Responsive Site Checker</h3>
+            <p>Inspect any URL across mobile, tablet, and desktop frames.</p>
+            <button type="button" class="btn btn-teal" id="open-checker-btn">Open Checker</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect" class="section reveal">
+      <div class="container connect-grid">
+        <div>
+          <div class="section-head">
+            <span class="kicker">Direct Desk</span>
+            <h2>Chat on WhatsApp</h2>
+          </div>
+          <p class="connect-copy">Type your message below just like WhatsApp. It previews in the thread and opens your chat with Fisayo directly.</p>
+          <div class="channels">
+            <a href="https://x.com/Tolu_7085" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i> X</a>
+            <a href="https://www.instagram.com/ademuwagunfisayo?igsh=MTR3dTE2ZnFlOWt3bA==" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61590467531576" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <a href="tel:+2348032975135"><i class="fas fa-phone"></i> Call</a>
+          </div>
+        </div>
+
+        <div class="wa-box" data-phone="2348096654721">
+          <div class="wa-head">
+            <img src="tolu.jpg" alt="Fisayo Ademuwagun" class="wa-avatar">
+            <div>
+              <strong>Fisayo Ademuwagun</strong>
+              <span id="wa-presence"><i class="dot"></i> Online</span>
+            </div>
+          </div>
+
+          <div class="wa-log" id="wa-log" aria-live="polite">
+            <div class="bubble in">
+              <span>Hey, share what you are building and I will reply on WhatsApp.</span>
+              <time>Now</time>
+            </div>
+          </div>
+
+          <div class="wa-chips">
+            <button type="button" data-text="Hi Fisayo, I want to discuss a website build.">Website build</button>
+            <button type="button" data-text="Hi Fisayo, I need economic & product consulting.">Consulting</button>
+          </div>
+
+          <form class="wa-form" id="wa-form">
+            <input type="text" id="wa-input" placeholder="Type a message..." autocomplete="off" required>
+            <button type="submit" aria-label="Send to WhatsApp"><i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="modal-card modal-narrow">
+      <button type="button" class="modal-close" id="close-project-modal" aria-label="Close">&times;</button>
+      <span class="kicker" id="project-modal-stack"></span>
+      <h3 id="project-modal-title"></h3>
+      <p id="project-modal-summary"></p>
+      <div class="modal-actions">
+        <a id="project-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live Build</a>
+        <a id="project-modal-wa" href="#connect" class="btn btn-outline">Request Similar Build</a>
+      </div>
     </div>
-    <section id="tools" class="section parallax-section" role="region" aria-labelledby="tools-title">
-        <div class="section-content glass-card">
-            <h2 id="tools-title">Interactive Tools</h2>
-            <p class="section-subtitle">Try my custom tools to enhance your business and development workflow.</p>
-            <div class="grid-wrapper">
-                <div class="tools-grid">
-                    <article class="tool-card glass-card micro-interaction reveal" aria-labelledby="tool1-title">
-                        <h3 id="tool1-title">Business Analysis Tool</h3>
-                        <p>Calculate profits and breakeven points for your business with real-time insights.</p>
-                        <div class="tool-container">
-                            <input type="number" id="revenue" placeholder="Monthly Revenue (₦)" aria-label="Enter monthly revenue">
-                            <input type="number" id="expenses" placeholder="Monthly Expenses (₦)" aria-label="Enter monthly expenses">
-                            <button class="btn micro-interaction" id="calculate-btn" aria-label="Calculate profit">Calculate</button>
-                            <p id="result" aria-live="polite"></p>
-                        </div>
-                    </article>
-                    <article class="tool-card glass-card micro-interaction reveal" aria-labelledby="tool2-title">
-                        <h3 id="tool2-title">Responsive Site Checker</h3>
-                        <p>Test your website’s responsiveness across devices in real time.</p>
-                        <div class="checker-container">
-                            <button class="btn micro-interaction" id="open-checker-btn" aria-label="Open responsiveness checker">Check Responsiveness</button>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </section>
-    <div id="device-modal" class="modal glass-card" role="dialog" aria-labelledby="modal-title" aria-modal="true">
-        <div class="modal-content">
-            <button id="close-modal" class="close micro-interaction" aria-label="Close modal">×</button>
-            <h3 id="modal-title">Test Website Responsiveness</h3>
-            <input type="url" id="site-url" placeholder="Enter site URL (e.g., https://example.com)" aria-label="Website URL">
-            <div class="device-buttons">
-                <button class="btn device-btn micro-interaction" data-device="mobile" aria-label="Test on mobile">Mobile</button>
-                <button class="btn device-btn micro-interaction" data-device="tablet" aria-label="Test on tablet">Tablet</button>
-                <button class="btn device-btn micro-interaction" data-device="desktop" aria-label="Test on desktop">Desktop</button>
-            </div>
-            <div id="device-preview-container" aria-live="polite"></div>
-        </div>
+  </div>
+
+  <div class="modal" id="device-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="close-modal" aria-label="Close">&times;</button>
+      <h3 id="modal-title">Test Website Responsiveness</h3>
+      <div class="modal-controls">
+        <input type="url" id="site-url" placeholder="https://example.com">
+        <button type="button" class="btn btn-outline device-btn" data-device="mobile">Mobile</button>
+        <button type="button" class="btn btn-outline device-btn" data-device="tablet">Tablet</button>
+        <button type="button" class="btn btn-outline device-btn" data-device="desktop">Desktop</button>
+      </div>
+      <div id="device-preview-container"></div>
     </div>
-    <section id="connect" class="section connect-section parallax-section" role="region" aria-labelledby="connect-title">
-        <div class="section-content glass-card">
-            <h2 id="connect-title" class="section-title">Connect With Me</h2>
-            <p class="section-subtitle">Reach out directly through my professional networks.</p>
-            <div class="connect-grid">
-                <a href="https://x.com/Tolu_7085" target="_blank" rel="noopener noreferrer" class="connect-card social-link glass-card micro-interaction reveal" aria-label="Follow on X">
-                    <i class="fab fa-x-twitter"></i>
-                    <span class="connect-label">X</span>
-                </a>
-                <a href="https://www.instagram.com/ademuwagunfisayo?igsh=MTR3dTE2ZnFlOWt3bA==" target="_blank" rel="noopener noreferrer" class="connect-card social-link glass-card micro-interaction reveal" aria-label="Follow on Instagram">
-                    <i class="fab fa-instagram"></i>
-                    <span class="connect-label">Instagram</span>
-                </a>
-                <a href="https://www.facebook.com/profile.php?id=61590467531576" target="_blank" rel="noopener noreferrer" class="connect-card social-link glass-card micro-interaction reveal" aria-label="Follow on Facebook">
-                    <i class="fab fa-facebook-f"></i>
-                    <span class="connect-label">Facebook</span>
-                </a>
-                <a href="https://wa.me/2348096654721" target="_blank" rel="noopener noreferrer" class="connect-card social-link glass-card micro-interaction reveal" aria-label="Message on WhatsApp">
-                    <i class="fab fa-whatsapp"></i>
-                    <span class="connect-label">WhatsApp</span>
-                </a>
-                <a href="tel:+2348032975135" target="_blank" rel="noopener noreferrer" class="connect-card social-link glass-card micro-interaction reveal" aria-label="Call me">
-                    <i class="fas fa-phone"></i>
-                    <span class="connect-label">Call</span>
-                </a>
-            </div>
-        </div>
-    </section>
-    <footer class="footer glass-card reveal" role="contentinfo">
-        <div class="footer-container">
-            <p class="footer-text">© <span id="footer-year">2024</span> Fisayo Ademuwagun | Initializing greatness</p>
-        </div>
-    </footer>
-    <button id="back-to-top" class="btn micro-interaction" aria-label="Back to top">
-        <i class="fas fa-chevron-up"></i> Top
-    </button>
-    <div id="toast" class="toast glass-card" aria-live="polite">Copied to clipboard!</div>
-    <script defer src="script.js"></script>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="footer-year"></span> Fisayo Ademuwagun</span>
+      <span>All rights reserved</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
 </body>
 </html>
