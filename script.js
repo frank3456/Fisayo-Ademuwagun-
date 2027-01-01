@@ -1,346 +1,275 @@
-document.addEventListener('DOMContentLoaded', () => {
-  function handleViewportChange() {
-    const isDesktop = window.innerWidth >= 769;
-    document.documentElement.style.setProperty('--viewport-width', `${window.innerWidth}px`);
-    if (isDesktop) {
-      document.body.style.width = '100%';
-      document.body.style.overflowX = 'hidden';
+(() => {
+  document.addEventListener("contextmenu", (e) => e.preventDefault());
+  document.addEventListener("keydown", (e) => {
+    const k = e.key.toLowerCase();
+    if (
+      e.key === "F12" ||
+      ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(k)) ||
+      ((e.ctrlKey || e.metaKey) && ["u", "s"].includes(k))
+    ) {
+      e.preventDefault();
     }
+  });
+
+  const yearEl = document.getElementById("footer-year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  const menuBtn = document.getElementById("menu-btn");
+  const navLinks = document.querySelector(".nav-links");
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
   }
 
-  let resizeTimeout;
-  function debounceViewportChange() {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(handleViewportChange, 100);
-  }
-
-  window.addEventListener('resize', debounceViewportChange);
-  window.addEventListener('orientationchange', handleViewportChange);
-  window.addEventListener('load', handleViewportChange);
-
-  const preloader = document.getElementById('preloader');
-  const hidePreloader = () => {
-    if (preloader) {
-      preloader.style.opacity = '0';
-      setTimeout(() => {
-        preloader.style.display = 'none';
-        document.body.style.overflow = 'auto';
-      }, 600);
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const syncScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    root.style.setProperty("--scroll-p", progress.toFixed(4));
+    if (!reducedMotion) {
+      const offset = Math.min(24, window.scrollY * 0.06);
+      root.style.setProperty("--plate-y", `${offset.toFixed(1)}px`);
     }
   };
-  const preloaderTimeout = setTimeout(hidePreloader, 3000);
+  window.addEventListener("scroll", syncScroll, { passive: true });
+  syncScroll();
 
-  window.addEventListener('load', () => {
-    clearTimeout(preloaderTimeout);
-    hidePreloader();
-  });
-
-  const themeToggle = document.querySelector('.theme-toggle');
-  const themeDropdown = document.querySelector('.theme-dropdown');
-  const themeOptions = document.querySelectorAll('.theme-option');
-  if (themeToggle && themeDropdown && themeOptions.length) {
-    const savedTheme = localStorage.getItem('theme') || (
-      window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  const sections = [...document.querySelectorAll("main section[id]")];
+  const navItems = [...document.querySelectorAll(".nav-links a[data-nav]")];
+  if (sections.length && navItems.length) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          navItems.forEach((item) => {
+            item.classList.toggle("active", item.dataset.nav === id);
+          });
+        });
+      },
+      { rootMargin: "-35% 0px -50% 0px" }
     );
-    document.body.setAttribute('data-theme', savedTheme);
-    document.body.classList.toggle('dark-mode', savedTheme === 'dark');
-    const themeIcon = themeToggle.querySelector('.theme-icon');
-    themeIcon.className = `fas ${savedTheme === 'dark' ? 'fa-moon' : 'fa-sun'} theme-icon`;
-
-    themeToggle.addEventListener('click', () => {
-      const isExpanded = themeToggle.getAttribute('aria-expanded') === 'true';
-      themeToggle.setAttribute('aria-expanded', !isExpanded);
-      themeDropdown.classList.toggle('active', !isExpanded);
-    });
-
-    themeOptions.forEach(option => {
-      option.addEventListener('click', () => {
-        const theme = option.getAttribute('data-theme');
-        document.body.setAttribute('data-theme', theme);
-        document.body.classList.toggle('dark-mode', theme === 'dark');
-        localStorage.setItem('theme', theme);
-        themeIcon.className = `fas ${theme === 'dark' ? 'fa-moon' : 'fa-sun'} theme-icon`;
-        themeDropdown.classList.remove('active');
-        themeToggle.setAttribute('aria-expanded', 'false');
-      });
-
-      option.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          option.click();
-        }
-      });
-    });
-
-    document.addEventListener('click', e => {
-      if (!themeToggle.contains(e.target) && !themeDropdown.contains(e.target)) {
-        themeDropdown.classList.remove('active');
-        themeToggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && themeDropdown.classList.contains('active')) {
-        themeDropdown.classList.remove('active');
-        themeToggle.setAttribute('aria-expanded', 'false');
-        themeToggle.focus();
-      }
-    });
-
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-      if (localStorage.getItem('theme') === 'system') {
-        const theme = e.matches ? 'dark' : 'light';
-        document.body.setAttribute('data-theme', theme);
-        document.body.classList.toggle('dark-mode', theme === 'dark');
-        themeIcon.className = `fas ${theme === 'dark' ? 'fa-moon' : 'fa-sun'} theme-icon`;
-      }
-    });
+    sections.forEach((s) => sectionObserver.observe(s));
   }
 
-  const menuToggle = document.querySelector('.menu-toggle');
-  const navLinks = document.querySelector('.nav-links');
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', () => {
-      if (window.innerWidth <= 768) {
-        const isActive = navLinks.classList.toggle('active');
-        menuToggle.setAttribute('aria-expanded', isActive.toString());
-        menuToggle.querySelector('i').className = `fas ${isActive ? 'fa-times' : 'fa-bars'}`;
-        if (isActive) {
-          const focusableElements = navLinks.querySelectorAll('a, button');
-          focusableElements[0].focus();
-          document.addEventListener('keydown', trapFocus);
-        } else {
-          document.removeEventListener('keydown', trapFocus);
-        }
-      }
-    });
-
-    function trapFocus(e) {
-      const focusableElements = navLinks.querySelectorAll('a, button');
-      const firstElement = focusableElements[0];
-      const lastElement = focusableElements[focusableElements.length - 1];
-      if (e.key === 'Tab') {
-        if (e.shiftKey && document.activeElement === firstElement) {
-          e.preventDefault();
-          lastElement.focus();
-        } else if (!e.shiftKey && document.activeElement === lastElement) {
-          e.preventDefault();
-          firstElement.focus();
-        }
-      }
-    }
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 768) {
-        navLinks.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.querySelector('i').className = 'fas fa-bars';
-        document.removeEventListener('keydown', trapFocus);
-      }
-    });
-  }
-
-  const backToTop = document.getElementById('back-to-top');
-  if (backToTop) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) {
-        backToTop.classList.add('show');
-      } else {
-        backToTop.classList.remove('show');
-      }
-    });
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
-  const typewriterElement = document.querySelector('.typewriter-text');
-  if (typewriterElement) {
-    const text = typewriterElement.dataset.text || 'Building Digital Solutions That Empower';
-    let i = 0;
-    typewriterElement.innerHTML = '<span class="typed-text"></span><span class="typewriter-pen">✍️</span>';
-    const typedTextElement = typewriterElement.querySelector('.typed-text');
-    const penElement = typewriterElement.querySelector('.typewriter-pen');
-
-    function type() {
-      if (i < text.length) {
-        typedTextElement.textContent += text.charAt(i++);
-        setTimeout(type, 100);
-      } else {
-        if (penElement) {
-          penElement.style.opacity = 0;
-        }
-      }
-    }
-    type();
-  }
-
-  const calculateBtn = document.getElementById('calculate-btn');
-  const resultDisplay = document.getElementById('result');
-  if (calculateBtn && resultDisplay) {
-    calculateBtn.addEventListener('click', () => {
-      const revenue = parseFloat(document.getElementById('revenue').value);
-      const expenses = parseFloat(document.getElementById('expenses').value);
-      calculateBtn.disabled = true;
-      calculateBtn.textContent = 'Calculating...';
-      setTimeout(() => {
-        if (isNaN(revenue) || isNaN(expenses) || revenue < 0 || expenses < 0) {
-          resultDisplay.textContent = 'Error: Please enter valid positive numbers.';
-          resultDisplay.style.color = '#ef4444';
-        } else {
-          const profit = revenue - expenses;
-          if (profit >= 0) {
-            resultDisplay.textContent = `Success: Your estimated monthly profit is: ₦${profit.toLocaleString()}`;
-            resultDisplay.style.color = '#2563EB';
-          } else {
-            resultDisplay.textContent = `Error: You incurred a loss of: ₦${Math.abs(profit).toLocaleString()}`;
-            resultDisplay.style.color = '#ef4444';
-          }
-        }
-        calculateBtn.textContent = 'Calculate';
-        calculateBtn.disabled = false;
-      }, 500);
-    });
-  }
-
-  const openCheckerBtn = document.getElementById('open-checker-btn');
-  const deviceModal = document.getElementById('device-modal');
-  const closeModal = document.getElementById('close-modal');
-  const deviceButtons = document.querySelectorAll('.device-btn');
-  const siteUrlInput = document.getElementById('site-url');
-  const devicePreviewContainer = document.getElementById('device-preview-container');
-  let toastTimeout;
-
-  if (openCheckerBtn && deviceModal && closeModal && deviceButtons.length && siteUrlInput && devicePreviewContainer) {
-
-    function showToast(message, isError = false) {
-      clearTimeout(toastTimeout);
-      const toast = document.getElementById('toast');
-      if (toast) {
-        toast.textContent = message;
-        toast.style.backgroundColor = isError ? '#ef4444' : 'var(--primary)';
-        toast.classList.add('show');
-        toastTimeout = setTimeout(() => {
-          toast.classList.remove('show');
-          toast.textContent = '';
-        }, 2500);
-      }
-    }
-
-    openCheckerBtn.addEventListener('click', () => {
-      deviceModal.style.display = 'flex';
-      siteUrlInput.focus();
-    });
-
-    closeModal.addEventListener('click', () => {
-      deviceModal.style.display = 'none';
-      devicePreviewContainer.innerHTML = '';
-    });
-
-    window.addEventListener('click', e => {
-      if (e.target === deviceModal) {
-        deviceModal.style.display = 'none';
-        devicePreviewContainer.innerHTML = '';
-      }
-    });
-
-    window.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && deviceModal.style.display === 'flex') {
-        deviceModal.style.display = 'none';
-        devicePreviewContainer.innerHTML = '';
-      }
-    });
-
-    deviceButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const device = btn.getAttribute('data-device');
-        let url = siteUrlInput.value.trim();
-
-        if (url === '' || !/^https?:\/\//i.test(url)) {
-          showToast('Error: Please enter a valid URL (e.g., https://example.com)', true);
-          return;
-        }
-
-        const dimensions = {
-          mobile: { width: 375, height: 812, frameClass: 'device-frame' },
-          tablet: { width: 768, height: 1024, frameClass: 'device-frame tablet' },
-          desktop: { width: 1280, height: 720, frameClass: 'device-frame desktop' }
-        }[device];
-
-        if (!dimensions) return;
-
-        const frameHTML = `
-            <div class="${dimensions.frameClass}" style="width: ${dimensions.width / 10}rem; height: ${dimensions.height / 10}rem;">
-                <div class="device-screen">
-                    <iframe
-                        src="${url}"
-                        sandbox="allow-same-origin allow-scripts allow-forms"
-                        aria-label="Preview of ${url} on ${device}"
-                        width="100%"
-                        height="100%"
-                        style="border: none; display: block;"
-                    ></iframe>
-                </div>
-                ${device !== 'desktop' ? '<div class="device-header"><h3>Live Preview</h3><i class="fas fa-signal device-header-icon"></i></div>' : ''}
-            </div>
-        `;
-
-        devicePreviewContainer.innerHTML = frameHTML;
-      });
-    });
-  }
-
-  const footerYear = document.getElementById('footer-year');
-  if (footerYear) {
-    footerYear.textContent = new Date().getFullYear();
-  }
-
-  const tabSectionIds = ['about', 'projects', 'connect'];
-  const tabLinkMap = new Map();
-  tabSectionIds.forEach(id => {
-    const link = document.querySelector(`.nav-link[href="#${id}"]`);
-    if (link) tabLinkMap.set(id, link);
-  });
-  if (tabLinkMap.size && 'IntersectionObserver' in window) {
-    const tabObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const link = tabLinkMap.get(entry.target.id);
-        if (!link) return;
-        tabLinkMap.forEach(l => l.classList.remove('tab-active'));
-        link.classList.add('tab-active');
-      });
-    }, { threshold: 0.4, rootMargin: '-80px 0px -40% 0px' });
-    tabSectionIds.forEach(id => {
-      const section = document.getElementById(id);
-      if (section) tabObserver.observe(section);
-    });
-  }
-
-  function revealAllNow() {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('reveal-visible'));
-  }
-
-  try {
-    const revealEls = document.querySelectorAll('.reveal');
-    if (revealEls.length) {
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
+  const reveals = [...document.querySelectorAll(".reveal")];
+  if (reveals.length) {
+    if (reducedMotion) {
+      reveals.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add('reveal-visible');
-              observer.unobserve(entry.target);
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-        revealEls.forEach(el => observer.observe(el));
-      } else {
-        revealAllNow();
-      }
+        },
+        { threshold: 0.12 }
+      );
+      reveals.forEach((el) => revealObserver.observe(el));
     }
-  } catch (err) {
-    revealAllNow();
   }
 
-  setTimeout(revealAllNow, 3500);
-});
+  const typedEl = document.getElementById("typed-text");
+  if (typedEl) {
+    const full = typedEl.dataset.text || "";
+    if (reducedMotion) {
+      typedEl.textContent = full;
+    } else {
+      let idx = 0;
+      const step = () => {
+        if (idx <= full.length) {
+          typedEl.textContent = full.slice(0, idx++);
+          setTimeout(step, 50);
+        }
+      };
+      step();
+    }
+  }
+
+  const filterBtns = [...document.querySelectorAll(".filter-btn")];
+  const cards = [...document.querySelectorAll(".projects-grid .card")];
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      cards.forEach((card) => {
+        const match = filter === "all" || card.dataset.category === filter;
+        card.classList.toggle("is-hidden", !match);
+      });
+    });
+  });
+
+  const projectModal = document.getElementById("project-modal");
+  const closeProjectModal = document.getElementById("close-project-modal");
+  const pmStack = document.getElementById("project-modal-stack");
+  const pmTitle = document.getElementById("project-modal-title");
+  const pmSummary = document.getElementById("project-modal-summary");
+  const pmLink = document.getElementById("project-modal-link");
+  const pmWa = document.getElementById("project-modal-wa");
+  const waInputEl = document.getElementById("wa-input");
+
+  if (projectModal && closeProjectModal) {
+    const hideProject = () => projectModal.classList.remove("open");
+    closeProjectModal.addEventListener("click", hideProject);
+    projectModal.addEventListener("click", (e) => {
+      if (e.target === projectModal) hideProject();
+    });
+
+    cards.forEach((card) => {
+      const inspectBtn = card.querySelector(".card-inspect");
+      if (!inspectBtn) return;
+      inspectBtn.addEventListener("click", () => {
+        const title = card.dataset.title || "";
+        pmStack.textContent = card.dataset.stack || "";
+        pmTitle.textContent = title;
+        pmSummary.textContent = card.dataset.summary || "";
+        pmLink.href = card.dataset.url || "#";
+        pmWa.onclick = () => {
+          hideProject();
+          if (waInputEl) {
+            waInputEl.value = `Hi Fisayo, I want a build similar to ${title}.`;
+            waInputEl.focus();
+          }
+        };
+        projectModal.classList.add("open");
+      });
+    });
+  }
+
+  const calcBtn = document.getElementById("calculate-btn");
+  const resultEl = document.getElementById("result");
+  if (calcBtn && resultEl) {
+    calcBtn.addEventListener("click", () => {
+      const rev = parseFloat(document.getElementById("revenue").value);
+      const exp = parseFloat(document.getElementById("expenses").value);
+      if (Number.isNaN(rev) || Number.isNaN(exp) || rev < 0 || exp < 0) {
+        resultEl.textContent = "Enter valid non-negative numbers.";
+        resultEl.style.color = "#dc2626";
+        return;
+      }
+      const diff = rev - exp;
+      const margin = rev > 0 ? ((diff / rev) * 100).toFixed(1) : "0.0";
+      if (diff >= 0) {
+        resultEl.textContent = `Profit: ₦${diff.toLocaleString()} (${margin}% margin)`;
+        resultEl.style.color = "#0f4c5c";
+      } else {
+        resultEl.textContent = `Loss: ₦${Math.abs(diff).toLocaleString()} (${margin}% margin)`;
+        resultEl.style.color = "#dc2626";
+      }
+    });
+  }
+
+  const toast = document.getElementById("toast");
+  const notify = (msg) => {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(notify._t);
+    notify._t = setTimeout(() => toast.classList.remove("show"), 2400);
+  };
+
+  const modal = document.getElementById("device-modal");
+  const openChecker = document.getElementById("open-checker-btn");
+  const closeModal = document.getElementById("close-modal");
+  const urlInput = document.getElementById("site-url");
+  const preview = document.getElementById("device-preview-container");
+  if (modal && openChecker && closeModal && urlInput && preview) {
+    openChecker.addEventListener("click", () => {
+      modal.classList.add("open");
+      urlInput.focus();
+    });
+    const hide = () => {
+      modal.classList.remove("open");
+      preview.innerHTML = "";
+    };
+    closeModal.addEventListener("click", hide);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) hide();
+    });
+    document.querySelectorAll(".device-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const raw = urlInput.value.trim();
+        if (!/^https?:\/\//i.test(raw)) {
+          notify("Enter a valid https:// URL");
+          return;
+        }
+        const widths = { mobile: "390px", tablet: "768px", desktop: "100%" };
+        const w = widths[btn.dataset.device] || "100%";
+        preview.innerHTML = `<iframe src="${raw}" style="width:${w};margin:0 auto;display:block;" sandbox="allow-scripts allow-same-origin"></iframe>`;
+      });
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      projectModal?.classList.remove("open");
+      if (modal?.classList.contains("open")) {
+        modal.classList.remove("open");
+        if (preview) preview.innerHTML = "";
+      }
+    }
+  });
+
+  const waBox = document.querySelector(".wa-box");
+  const waLog = document.getElementById("wa-log");
+  const waForm = document.getElementById("wa-form");
+  const waInput = document.getElementById("wa-input");
+  const waPresence = document.getElementById("wa-presence");
+  if (waBox && waLog && waForm && waInput) {
+    const phone = waBox.dataset.phone;
+    const nowTime = () =>
+      new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+    let typingTimer;
+    waInput.addEventListener("input", () => {
+      if (!waPresence) return;
+      waPresence.innerHTML = `<i class="dot"></i> Typing...`;
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        waPresence.innerHTML = `<i class="dot"></i> Online`;
+      }, 900);
+    });
+
+    document.querySelectorAll(".wa-chips button").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        waInput.value = chip.dataset.text || "";
+        waInput.focus();
+      });
+    });
+
+    waForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = waInput.value.trim();
+      if (!text) return;
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble out";
+      const p = document.createElement("span");
+      p.textContent = text;
+      const tm = document.createElement("time");
+      tm.textContent = `${nowTime()} · ✓✓`;
+      bubble.append(p, tm);
+      waLog.appendChild(bubble);
+      waLog.scrollTop = waLog.scrollHeight;
+
+      waInput.value = "";
+      window.open(
+        `https://wa.me/${phone}?text=${encodeURIComponent(text)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+    });
+  }
+})();
