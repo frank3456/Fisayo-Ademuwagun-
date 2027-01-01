@@ -296,10 +296,10 @@ h1 {
 
 .portrait-plate {
   position: absolute;
-  inset: 18px -14px -14px 14px;
+  inset: 22px -8px -8px 12px;
   border-radius: 198px 198px 24px 24px;
   background: linear-gradient(155deg, var(--primary) 0%, var(--brass) 65%, var(--teal) 100%);
-  opacity: 0.92;
+  opacity: 0.78;
   transform: translateY(var(--plate-y));
   transition: transform 0.12s linear;
   z-index: 0;
